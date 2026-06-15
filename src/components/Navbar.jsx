@@ -2,6 +2,8 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import logo from "../assets/Images/logowishcraft2.png"
 import Button from './ui/Button'
+import  { FaUser } from "react-icons/fa";
+
 
 
 export default function Navbar() {
@@ -17,7 +19,7 @@ export default function Navbar() {
   <Link to="/board">VisionBoard</Link>
   <div className="ml-auto flex gap-4">
     <Button link="/create">Create wish</Button>
-    <Link to="/user">Profile</Link>
+    <Link to="/user" className="mr-2 p-3 rounded-1 bg-gray-300"><FaUser/></Link>
   </div>
   </nav>
   )

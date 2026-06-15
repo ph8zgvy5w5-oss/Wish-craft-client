@@ -3,61 +3,56 @@ import { Link } from "react-router-dom"
 import {useState, useEffect, useContext } from "react"
 import Button from '../components/ui/Button'
 import ProgressBar from '../components/ui/progressBar'
-import { useParams } from 'react-router-dom'
-import { WishContext } from '../context/Wish.context'
+import { useParams,useNavigate } from 'react-router-dom'
+import { useWishContext } from '../context/Wish.context'
 import Card from '../components/ui/Card'
 import Mountain from '../assets/Images/mountain.png'
 import Habits from '../components/Habits'
 import Agenda from '../assets/Images/agenda.png'
+import Loader from '../components/ui/Loader'
+import { formatDistance, differenceInDays } from 'date-fns' 
+
 
 
 
 export default function WishPage() {
 
 
- const {wishes} = useContext(WishContext)
+ const {wishes} = useWishContext()
 
  const [wishList, setWishList] = useState([])
  const {id} = useParams()
  const [item, setItem] = useState({})
  const [habits, setHabits] = useState([])
+ const [days, setDays] = useState(0)
 
 
+const navigate = useNavigate();
 
- 
- 
-   const getTotalProgress =()=> {
-    let habits = item.habits
-    let num = habits.reduce(( acc, current)=>{
-     acc += current.timeObjective
-     return acc 
-    },0 )
- 
-    console.log(num)
+useEffect(() => {
+  if (!Array.isArray(wishes)) return
   
-   }
+  setWishList(wishes)
+  const found = wishes.find(
+    (wish) => String(wish.id) === id || String(wish._id) === id
+  )
 
  
- useEffect(() => {
-   if (Array.isArray(wishes)) {
-     setWishList(wishes)
-     setItem(wishes.find(wish => wish.id === id))
-    } 
-    
-  }, [wishes])
+  setItem(found || {})
 
-  
+  item.createdAt && setDays( differenceInDays(item.createdAt, new Date()))
+
+  console.log(wishes)
+
+}, [wishes,id])
+
 
   console.log(Mountain)
 
- console.log(item, habits) 
-
 
  
 
- 
-
-  return (
+  return (<div className="container">
     < div className= " flex flex-col items-center w-full justify-center h-fit p-8" >
     <div className="w-full h-[600px] bg-cover  overflow-hidden relative" style={{backgroundImage:`url(${item.image})`}}>
       
@@ -77,7 +72,7 @@ export default function WishPage() {
       </div >
       <div className="w-full bg-white shadow-almond-silk overflow-hidden rounded-3 bg-no-repeat bg-right bg-contain" style={{backgroundImage: `url(${Agenda})`}}  >
         <div className=" w-full h-full bg-linear-to-t from-white p-8 to-transparent  flex flex-col rounded-3 items-start justify-center"><h2>Currently</h2>
-      {item.category}
+      {`${days}days of manifesting`}
           </div>
       </div>
       <div className="rounded-3 bg-almond-silk p-8 pt-4 shadow-almond-silk flex flex-col gap-2">
@@ -96,6 +91,7 @@ export default function WishPage() {
       <Button>View Gallery</Button>
       </div>
       </div>
+    </div>
     </div>
     </div>
   )

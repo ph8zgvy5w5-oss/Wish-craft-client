@@ -12,6 +12,7 @@ import WishPage from "./pages/WishPage";
 import Navbar from "./components/Navbar";
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
+
 function App() {
 
   return (
@@ -22,7 +23,7 @@ function App() {
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/pages/About' element={<About />} />
-        <Route path='/wishes:id' element={<WishPage />} />
+        <Route path='/wishes/:id' element={<WishPage />} />
         <Route path='/wishes' element={<WishListPage />} />
         <Route path='/create' element={<FormPage />} />
         <Route path='/update' element={<FormPage />} />

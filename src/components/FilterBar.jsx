@@ -4,35 +4,28 @@ import {useState, useEffect} from "react"
 
 
 
-export default function FilterBar({ filter, setFilter, list = [], categories = [] }) {
+export default function FilterBar({ search, setSearch, list=[], categories }) {
   const [active, setActive] = useState(0)
 
-  const handleclick = () => {
-              setFilter(list.filter((item) => item.category === category));
-              setActive(index); console.log(active)
-            }
+  console.log("filter", search)
 
   return (
     <div className="flex gap-2 p-2 self-center">
       {categories.map((category, index) =>
-        active === index ? (
-          <ActiveFilter onClick={() => {
-              setFilter(list.filter((item) => item.category === category));
-              setActive(index); console.log(active)
-            }} key={`${category}-${index}`} category={category}>
-            {category}
-          </ActiveFilter>
-        ) : (
-          <Button
-            key={`${category}-${index}`}
+         (
+          <ActiveFilter
+            active={active}
+            index={index}
+            setActive={setActive}
             onClick={() => {
-              setFilter(list.filter((item) => item.category === category));
-              setActive(index); console.log(active)
+              setSearch(category === "All" ? list : list.filter((item) => item.category === category))
+              setActive(index)
             }}
+            key={`${category}-${index}`}
           >
             {category}
-          </Button>
-        )
+          </ActiveFilter>
+        ) 
       )}
     </div>
   )

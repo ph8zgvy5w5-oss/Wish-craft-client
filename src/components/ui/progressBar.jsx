@@ -1,4 +1,4 @@
-export default function({percent,label,habits}){
+export default function({label,habits=[]}){
 
   function progress(habits) {
    
@@ -14,10 +14,10 @@ export default function({percent,label,habits}){
     },0)
  
     console.log(num)
-  return (num / streaks) *100
+  return (streaks/num) *100
    }
 
-
+const percent = habits && progress(habits)
 
 return(
   <div className="flex-row  max-w-100 pt-2 pb-2"  >
@@ -26,7 +26,7 @@ return(
   <div>{habits && progress(habits)}%</div>
 </div>
 <div className="w-100 h-2 bg-gray-300 rounded-full overflow-hidden">
-<div className="bg-powder-blush rounded-full h-full" style={{width:`${percent}%`}}></div>
+<div className="bg-powder-blush rounded-full h-full" style={{width:`${progress(habits)}%`}}></div>
 </div>
 </div>
 )
