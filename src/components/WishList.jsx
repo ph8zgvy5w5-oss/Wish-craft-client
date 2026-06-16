@@ -21,6 +21,8 @@ function WishList() {
         <div key={wishes.id}>
           <h3>{wishes.title}</h3>
           <p>{wishes.description}</p>
+       <p>{wish.category}</p>
+          <p>{wish.frequency}</p>
           <button onClick={() => deleteWishes(wishes.id)}>Remove</button>
         </div>
       ))}
