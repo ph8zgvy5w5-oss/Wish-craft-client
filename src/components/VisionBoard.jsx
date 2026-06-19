@@ -1,6 +1,10 @@
-
-export default function VisionBoard() {
+export default function VisionBoard({ wish }) {
   return (
-    <div>VisionBoard</div>
+    <div>
+      {wish.image && (
+        <img src={wish.image} alt={wish.title} />
+      )}
+      <span>{wish.category}</span>
+    </div>
   )
-}
+};
