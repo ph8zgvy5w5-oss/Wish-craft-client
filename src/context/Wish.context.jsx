@@ -4,7 +4,7 @@ import api from "../lib/api";
 const WishContext = createContext();
 
 function WishProvider({ children }) {
-  const [wishes, setWishes] = useState(null);
+  const [wishes, setWishes] = useState("");
   const categories = ["Travel", "Career", "Finance", "Tech","Personal Growth", "Learning", "Wellness", "Lifestyle", "Hobbies", "Mindset", "Creativity"];
   const frequencies = ["Daily", "Weekly", "Bi-weekly", "Monthly"];
 
