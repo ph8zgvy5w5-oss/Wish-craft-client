@@ -1,4 +1,5 @@
 import {useParams, Link } from "react-router-dom";
+import { useWishContext} from "../context/Wish.context";
 
 function WishPage ({ wishes}) {
     const {id} = useParams ();
@@ -34,10 +35,10 @@ function WishPage ({ wishes}) {
                 </div>
             ))}
 
-            <Link to = "/edit/:id" >
-            <button> Edit Wish </button>
-            
-        </Link>
+            <Link to={`/edit/${wish.id}`}>
+            <button> Edit </button>
+          </Link>
+
         </div>
     )
 }

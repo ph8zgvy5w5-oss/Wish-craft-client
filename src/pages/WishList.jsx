@@ -29,11 +29,16 @@ const {wishes, deleteWish} = useWishContext()
       <Link to ={`/wishes/${wish.id}`}>
       <h2> {wish.title}</h2>
       </Link>
+
       <p> {wish.category}</p>
       <p> {wish.description}</p>
       <p> {wish.frequency}</p>
       
       <button onClick={() => deleteWish(wish.id)}>Delete</button>
+
+      <Link to={`/edit/${wish.id}`}>
+            <button> Edit </button>
+          </Link>
    </div>
 
 
@@ -47,3 +52,4 @@ const {wishes, deleteWish} = useWishContext()
     </div>
   )
 }
+
