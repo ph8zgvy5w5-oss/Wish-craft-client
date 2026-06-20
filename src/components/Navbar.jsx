@@ -15,7 +15,7 @@ export default function Navbar() {
   <Link to="/">Home</Link>
   <Link to="/pages/About">About</Link>
   <Link to="/wishes">Wishes</Link>
-  <Link to ="/calendar">Calendar</Link> 
+   
   <Link to="/board">VisionBoard</Link>
   <div className="ml-auto flex gap-4">
     <Button link="/create">Create wish</Button>

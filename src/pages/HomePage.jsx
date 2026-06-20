@@ -14,19 +14,17 @@ import { useState, useEffect } from "react"
 
 export default function Homepage() {
 
-  const { wishes } =  useWishContext();
+  const { wishes } = useWishContext();
 
-  const { wishList, setWishList } = useWishContext([]);
 
-  
 
 
   return (
     <>
       <div className="container flex flex-col justify-center"> 
-      <div classname = "flex flex-col mt-8 mb-8">
+      <div className="flex flex-col mt-8 mb-8">
         <h1>Your latest wishes</h1>
-          <WishList wishList={wishList} />
+          <WishList wishList={Array.isArray(wishes) ? wishes : []} />
       </div>
 
        <h2>Create your dreams </h2>  

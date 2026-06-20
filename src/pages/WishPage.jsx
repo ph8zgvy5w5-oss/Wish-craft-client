@@ -88,7 +88,10 @@ if (!item) {
     
       <h2>Launch Another Dream</h2>
       <div className="flex flex-row gap-2">
-      <Button onClick={(()=>deleteWish(id))}>Delete</Button>
+      <Button onClick={async () => {
+        await deleteWish(id)
+        navigate("/wishes")
+      }}>Delete</Button>
       <Button>View Gallery</Button>
       </div>
       </div>

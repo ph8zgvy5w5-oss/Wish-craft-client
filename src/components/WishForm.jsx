@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useWishContext } from "../context/Wish.context"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useLocation } from "react-router-dom"
 import Card from "./ui/Card"
 import Input from "./ui/Input"
 import TextArea from "./ui/textArea"
@@ -8,21 +8,28 @@ import { FaPlus } from "react-icons/fa6"
 import Button from "./ui/Button"
 import Modal from "./ui/Modal"
 
-function WishForm({...wish}) {
+function WishForm() {
+    const location = useLocation()
+    const templateWish = location.state?.wish || {}
 
     const { createWish, categories, frequencies } = useWishContext()
     const navigate = useNavigate()
 
-    const [title, setTitle] = useState(wish.title || "")
-    const [image, setImage] = useState(wish.image || "")
-    const [category, setCategory] = useState(wish.category || "")
-    const [description, setDescription] = useState(wish.description || "")
+    const [title, setTitle] = useState(templateWish.title || "")
+    const [image, setImage] = useState(templateWish.image || "")
+    const [category, setCategory] = useState(templateWish.category || "")
+    const [description, setDescription] = useState(templateWish.description || "")
     const [habitTitle, setHabitTitle] = useState("")
     const [habitFrequency, setHabitFrequency] = useState("")
     const [habitTarget, setHabitTarget] = useState("")
-    const [habits, setHabits] = useState(wish.habits || [])
-    const [frequency, setFrequency] = useState("")
-    const [target, setTarget] = useState("")
+    const [habits, setHabits] = useState(
+      templateWish.habits ||
+      (templateWish.habit
+        ? [{ title: templateWish.habit, frequency: templateWish.frequency || "", target: Number(templateWish.target) || "" }]
+        : [])
+    )
+    const [frequency, setFrequency] = useState(templateWish.frequency || "")
+    const [target, setTarget] = useState(templateWish.target || "")
     const [showModal, setShowModal] = useState(false)
 
 const resetForm = () => {
@@ -70,7 +77,8 @@ const resetForm = () => {
         const wishData = { title, image, category, description, habits }
         if (frequency) wishData.frequency = frequency
         if (target) wishData.target = Number(target)
-        await createWish(wishData)
+            await createWish(wishData)
+        console.log("submit", wishData)
         resetForm()
         navigate("/wishes")
     }
@@ -212,7 +220,7 @@ const resetForm = () => {
 
             <div className="flex flex-row justify-between">
                 <div>
-                       <Button type ="submit" >Create Wish </Button>
+                       <button type ="submit" >Create Wish </button>
                 </div>
                 <div>
                     <Button type ="button" onClick={resetForm} >Cancel </Button>

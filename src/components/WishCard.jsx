@@ -4,12 +4,15 @@ import Button from "./ui/Button";
 import ProgressBar from "./ui/progressBar";
 import { useWishContext } from "../context/Wish.context";
 
-function WishCard({ image,id, category, title, description, habits }) {
-  //const [ startDate, setStartDate] = useState("2026-06-13")
+function WishCard({ wish = {}, link, actionLabel, onAction }) {
+
+  const { id, image, category, title, description,habits } = wish;
+  const cardLink = link !== undefined ? link : id ? `/wishes/${id}` : undefined;
+
   return (
-    <Card link={`/wishes/${id}`}>
+    <Card link={cardLink}>
     <div className="h-[200px] overflow-hidden"> 
-      <img src={image} alt={title} className="wish-card-img "  />
+      <img src={image} alt={title} className="wish-card-img"  />
       </div>
 
       <div className="p-4">
@@ -17,13 +20,25 @@ function WishCard({ image,id, category, title, description, habits }) {
           <span className="text-xs font-bold text-gray-400 uppercase">{category}</span>
           <h3 className="text-xl font-bold mt-1">{title}</h3>
           <p className="text-slate-600 text-sm mt-2">{description}</p>
-        <ProgressBar label="Dream progress" habits={[]} />
+        {habits && <ProgressBar label="Dream progress" habits={habits} />}
 
           
 
          <div className="mt-4 flex justify-center">
-           <Button>View</Button>
-           
+           {actionLabel ? (
+             <Button
+               type="button"
+               onClick={(event) => {
+                 event.preventDefault()
+                 event.stopPropagation()
+                 onAction?.()
+               }}
+             >
+               {actionLabel}
+             </Button>
+           ) : (
+             <Button>View</Button>
+           )}
          </div>
         </div>
        </div>

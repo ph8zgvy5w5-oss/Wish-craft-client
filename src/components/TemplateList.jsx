@@ -1,8 +1,10 @@
 
+import { useNavigate } from "react-router-dom"
 import WishCard from "./WishCard"
-import Button from "./ui/Button"
+import { FaPlus } from "react-icons/fa6"
 
 export default function TemplateList() {
+  const navigate = useNavigate()
 
 const templates = [
 {
@@ -148,16 +150,28 @@ id: "CQcImtC"
 ]
 
   return (
-    <div className="max-w-7xl mx-10 px-9 py-7 bg-slate-300 min-h-screen">
-      <div className="text-font-serif max-w-7xl mx-auto px-4 py-3 bg-warm-sand  p-4 rounded-2">
+    <div className="max-w-7xl   w-full">
+      <div className="text-font-serif max-w-7xl mx-auto px-4 py-3 mt-3 mb-3 bg-warm-sand  p-4 rounded-2 flex flex-row gap-4 items-center" >
            
-    <p>Your wishList is empty. Choose a model below </p>
+   <button
+                        type="button"
+                        onClick={() => navigate("/create")}
+                        className=" inline-flex items-center gap-2 rounded-5 bg-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-300"
+                    >
+                        <FaPlus />
+                        Add habit
+                    </button> <h5>or Choose one of our templates </h5>
  </div>
     
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full" >
+          <div className="grid grid-cols-3 gap-4" >
             {templates && templates.map(item => (
-              <WishCard/>
-               
+              <WishCard
+                key={item.id || item._id}
+                wish={item}
+                link={null}
+                actionLabel="Create Wish"
+                onAction={() => navigate("/create", { state: { wish: item } })}
+              />
             ))}
           </div>
         </div>
