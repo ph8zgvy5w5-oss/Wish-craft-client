@@ -1,38 +1,44 @@
-import Card from "../components/ui/Card"
+import Card from "./ui/Card"
 //import { useState } from "react";
 import Button from "./ui/Button";
-//import ProgressBar from "./ui/progressBar";
+import ProgressBar from "./ui/progressBar";
+import { useWishContext } from "../context/Wish.context";
 
-function WishCard({ image, category, title, description }) {
-  //const [ startDate, setStartDate] = useState("2026-06-13")
+function WishCard({ wish = {}, link, actionLabel, onAction }) {
+
+  const { id, image, category, title, description,habits } = wish;
+  const cardLink = link !== undefined ? link : id ? `/wishes/${id}` : undefined;
+
   return (
-    <Card>
-    <div className={`wish-card ${category}`}> 
-      <img src={image} alt={title} className="wish-card-img" />
+    <Card link={cardLink}>
+    <div className="h-[200px] overflow-hidden"> 
+      <img src={image} alt={title} className="wish-card-img"  />
       </div>
 
       <div className="p-4">
-        <div className="wish-card-content">
+        <div className="w-full">
           <span className="text-xs font-bold text-gray-400 uppercase">{category}</span>
           <h3 className="text-xl font-bold mt-1">{title}</h3>
-          <p className="text-slate-600 text-sm font-serif mt-2">{description}</p>
-        {/* <ProgressBar></ProgressBar> */}
+          <p className="text-slate-600 text-sm mt-2">{description}</p>
+        {habits && <ProgressBar label="Dream progress" habits={habits} />}
 
-         <div className="p-1 text-xs">
-      {/*    <label htmlFor="dep">Date &nbsp;</label>
-         <input
-            id="dep"
-            name="dep"
-            type="date"
-            min="2022-06-13"
-            max="2035-12-31"
-            value={startDate} 
-            onChange={(e) => {setStartDate(e.target.value);
-            console.log("select date:", e.target.value); }} /> */}
-             </div> 
+          
 
-         <div className="mt-4">
-           <Button>{Button}</Button>
+         <div className="mt-4 flex justify-center">
+           {actionLabel ? (
+             <Button
+               type="button"
+               onClick={(event) => {
+                 event.preventDefault()
+                 event.stopPropagation()
+                 onAction?.()
+               }}
+             >
+               {actionLabel}
+             </Button>
+           ) : (
+             <Button>View</Button>
+           )}
          </div>
         </div>
        </div>

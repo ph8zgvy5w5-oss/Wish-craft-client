@@ -23,15 +23,15 @@ function App() {
   };
 
   return (
-    <>
-      <Navbar/>
-      <div className='flex h-screen w-full bg-seashell'>
-      <Sidebar/>
+       <>
+      <Navbar />
+      <div className='flex  w-full bg-seashell'>
+      <Sidebar />
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/pages/About' element={<About />} />
-        <Route path='/wishes:id' element={<WishPage />} />
-        <Route path='/wishes' element={<WishListPage />} />
+        <Route path='/wishes/:id' element={<WishPage  />}  />
+        <Route path='/wishes' element={<WishListPage/>} />
         <Route path='/create' element={<FormPage createWish={createWish}/>} />
         <Route path='/user' element={<Profile />} />
         <Route path='/board' element={<VisionBoard />} />
@@ -41,7 +41,7 @@ function App() {
       </Routes>
       </div>
       <Footer/>
-    </>
+   </>
   )
 }
 

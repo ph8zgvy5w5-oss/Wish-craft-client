@@ -1,36 +1,25 @@
 //import { useContext } from "react"
 //import { WishContext } from "../context/Wish.context"
 import { useWishContext } from "../context/Wish.context"
+import LoadBar from "./LoadBar"
+import WishCard from "./WishCard"
 
-function WishList() {
-  const { wishes, updateWish } = useWishContext([])
+function WishList({ wishList}) {
+
+
+  
+
+  const { wishes = [] } = useWishContext()
+  const safeWishList = Array.isArray(wishList) ? wishList : []
   console.log("this is the wishList pages", wishes)
-
-
 
   return (
   
-  <div className="text-font-serif max-w-7xl mx-auto px-4 py-3 bg-warm-sand  p-4 rounded-2">
-{/*  { wishes ? wishes.map( wishes => ) : <LoadBar /> } */}
-   <h2 className="text-red-300 text-2xl font-serif text-center font-stretch-ulgittra-condensed">My Personal Wishes ({wishes.length})</h2>
+  <div className="text-font-serif max-w-7xl mx-auto px-4 py-3 bg-warm-sand p-4 rounded-2">
+   <h2 className="text-red-300 text-2xl font-serif text-center font-stretch-ulgittra-condensed">My Personal Wishes ({safeWishList.length})</h2>
 
-   {wishes?.length || 0 ? (
-    <p>Your wishList is empty. Choose a model below </p>
-   ) : (
-    <div >
-      {wishes && wishes.map(wishes =>(
-        <div key={wishes.id}>
-          <h3>{wishes.title}</h3>
-          <p>{wishes.description}</p>
-          <p>{wishes.category}</p>
-          <p>{wishes.frequency}</p>
-           <button onClick={() => updateWish(wishes.id)}>Add Wishes</button>
-        </div>
-      ))}
-    </div>
-
-   )
-   }  
+    <div className="grid grid-cols-3 gap-4 w-full">{ safeWishList.length > 0 ? safeWishList.map( wish => <WishCard key={wish.id} wish={wish} /> ) : <LoadBar /> }</div>
+    
   </div>
   )
 }
