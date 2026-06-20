@@ -28,10 +28,12 @@ function App() {
     <WishProvider>
     <Router>
       <Navbar />
+      <div className='flex  w-full bg-seashell'>
+      <Sidebar />
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/pages/About' element={<About />} />
-        <Route path='/wishes:id' element={<WishPage />} />
+        <Route path='/wishes/:id' element={<WishPage  />}  />
         <Route path='/wishes' element={<WishList/>} />
         <Route path='/create' element={<FormPage createWish={createWish}/>} />
         <Route path='/user' element={<Profile />} />
@@ -40,6 +42,7 @@ function App() {
         <Route path='*' element={<NotFound />} />
         <Route path='/edit/:id' element={<EditWishPage/>} />
       </Routes>
+      </div>
       <Footer/>
     </Router>
     </WishProvider>
