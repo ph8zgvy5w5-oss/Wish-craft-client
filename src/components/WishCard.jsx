@@ -32,7 +32,7 @@ function WishCard({ image, category, title, description }) {
              </div> 
 
          <div className="mt-4">
-           <Button>{Button}</Button>
+           <Button>{Button}🤍</Button>
          </div>
         </div>
        </div>
