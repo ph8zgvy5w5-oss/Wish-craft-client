@@ -88,7 +88,7 @@ if (!item) {
     
       <h2>Launch Another Dream</h2>
       <div className="flex flex-row gap-2">
-      <Button className="w-full">Launch another dream</Button>
+      <Button onClick={(()=>deleteWish(id))}>Delete</Button>
       <Button>View Gallery</Button>
       </div>
       </div>

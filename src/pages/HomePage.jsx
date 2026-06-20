@@ -7,21 +7,31 @@ import ProgressBar from "../components/ui/progressBar"
 import Select from "../components/ui/Select"
 import ToastNotification from "../components/ui/toastNotification"
 import Modal from "../components/ui/Modal"
+import TemplateList from "../components/TemplateList"
+import WishList from "../components/WishList"
+import { useWishContext } from "../context/Wish.context"
+import { useState, useEffect } from "react"
 
 export default function Homepage() {
+
+  const { wishes } =  useWishContext();
+
+  const { wishList, setWishList } = useWishContext([]);
+
+  
+
+
   return (
     <>
-      <div className="h-full w-full "> 
-      <h1>Homepage</h1>
-      <Button link="/df">Start here</Button>
+      <div className="container flex flex-col justify-center"> 
+      <div classname = "flex flex-col mt-8 mb-8">
+        <h1>Your latest wishes</h1>
+          <WishList wishList={wishList} />
+      </div>
 
-      <Card link="/df">Start here<p>This a paragraph</p></Card>
-       <Input placeholder="hello" label="new Input">hello</Input>
-        <ProgressBar percent={50} label="hello"></ProgressBar>
-        <Select></Select>
-        <Loader></Loader>
-        <ToastNotification>This is a notification </ToastNotification>
-        <div> this is a regular text <Modal>this is a text for modal</Modal>  </div>
+       <h2>Create your dreams </h2>  
+
+        <TemplateList />
         
       </div>
     </>

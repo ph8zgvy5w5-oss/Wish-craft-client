@@ -10,7 +10,7 @@ return(
   <Link to="/wishes" className="font-bold hover:bg-soft-blush hover:border-r-2 hover:border-pink-950 rounded-6 p-2 w-full">All Wishes</Link>
   <Link to="/calendar" className="font-bold hover:bg-soft-blush hover:border-r-2 hover:border-pink-950 rounded-6 p-2 w-full">Calendar</Link>
     <div className="mt-5">
-      <Button>Craft new wish</Button>
+      <Button link="/create">Craft new wish</Button>
     </div>
   </div>
 )
