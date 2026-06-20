@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import  { FaUser } from "react-icons/fa";
 import { useWishContext } from "../context/Wish.context"
 import Habits from "../components/Habits"
+import ActiveLabel from "../components/ui/ActiveLabel"
 
 
 export default function Profile() {
@@ -72,13 +73,13 @@ useEffect(() => {
     </div>
     </div>
 
-    <div className="p-8 rounded-3 m-20 mt-0 bg-white">
-        <div className="flex flex-row gap-8 p-4 border-gray-100 pb-9  border-b-1">
+    <div className="p-8 pt-4 rounded-3 m-20 mt-0 bg-white">
+        <div className="flex flex-row gap-8 p-4 border-gray-100  items-center border-b-1">
         <div>
           <h2>Favorite categories</h2>
         </div>
         
-          <div className="flex flex-row gap-4 pl-4">{user.favoriteCategories.map((category) => <div>{category}</div> )}
+          <div className="flex flex-row gap-4 pl-4">{user.favoriteCategories.map((category) => <ActiveLabel>{category}</ActiveLabel>)}
           </div>
       </div>
       <div className="flex flex-col gap-2 p-4 pt-9 pb-9 border-gray-100 border-b-1">

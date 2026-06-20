@@ -1,16 +1,148 @@
-# React + Vite
+# ✨ WishCraft
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+WishCraft is a personal goal and wish management application built with React. It helps users organize, track, and visualize their dreams, projects, and life goals in one place.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create new wishes
+- View all wishes
+- Edit existing wishes
+- Delete wishes
+- Categorize wishes
+- Vision Board
+- User Profile
+- Calendar view
+- Responsive interface
+- Context API state management
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies Used
 
-## Expanding the ESLint configuration
+### Frontend
+- React 19
+- React Router DOM
+- Context API
+- Tailwind CSS
+- Axios
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Development Tools
+- Vite
+- ESLint
+
+---
+
+## 📂 Project Structure
+
+```text
+src/
+│
+├── assets/
+├── components/
+│   ├── ui/
+│   └── shared/
+│
+├── context/
+│   └── Wish.context.jsx
+│
+├── lib/
+│   └── api.js
+│
+├── pages/
+│   ├── HomePage.jsx
+│   ├── About.jsx
+│   ├── FormPage.jsx
+│   ├── WishPage.jsx
+│   ├── WishList.jsx
+│   ├── VisionBoard.jsx
+│   ├── Profile.jsx
+│   ├── Calendar.jsx
+│   └── EditWishPage.jsx
+│
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+---
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/wishcraft.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd wishcraft
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+```text
+http://localhost:5173
+```
+
+---
+
+##  Usage
+
+### Create a Wish
+
+1. Navigate to the Create Wish page.
+2. Fill in the form.
+3. Submit your wish.
+
+### Manage Wishes
+
+- View all wishes in the Wish List.
+- Update wish information.
+- Delete wishes when completed or no longer relevant.
+
+### Vision Board
+
+Display your goals visually to stay motivated and focused.
+
+---
+
+##  Team
+
+Developed by:
+
+- Eugénie
+- Virginia
+- Joaquim
+
+during the Ironhack Web Development Bootcamp.
+
+---
+
+##  Future Improvements
+
+- Authentication system
+- User accounts
+- Wish templates
+- Progress tracking
+- Drag & drop Vision Board
+- Wish completion statistics
+
+---
+
+## 📜 License
+
+This project was created for educational purposes as part of the Ironhack Web Development Bootcamp.

@@ -60,7 +60,7 @@ if (!item) {
       <div className="w-full h-full bg-linear-to-t from-white  to-transparent  flex flex-col p-30 items-start justify-center">
         <div>Active dream</div>
         <h1 className="text-2xl">{item.title}</h1>
-        <div className="rounded-4 mt-8 bg-gray-200 p-8 pt-8">
+        <div className="rounded-4 mt-8 bg-gray-200 p-8 pt-8 w-100">
           <div>{`${item.category} wish`}</div>
           <ProgressBar  label="hello" habits={item && item.habits}></ProgressBar>
         </div>

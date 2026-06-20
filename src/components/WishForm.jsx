@@ -13,6 +13,7 @@ function WishForm ({}) {
     const [image, setImage] = useState("");
     const [category,setCategory] = useState("");
     const [description, setDescription] = useState("");
+    const [habit, setHabit] = useState("");
     const [frequency, setFrequency] = useState("");
     const [target, setTarget] = useState("");
 
@@ -21,6 +22,7 @@ function WishForm ({}) {
         setImage("");
         setCategory("");
         setDescription("");
+        setHabit("");
         setFrequency("");
         setTarget("");
     }
@@ -28,7 +30,7 @@ function WishForm ({}) {
 
     const handleSubmit = async (event) => {
         event.preventDefault ();
-        await createWish ({title, image,category, description, frequency, target});
+        await createWish ({title, image,category, description, habit,frequency, target});
         resetForm();
         navigate ("/wishes");
     };
@@ -79,6 +81,15 @@ function WishForm ({}) {
                     placeholder="Describe your wish..."
                     value={description}
                     onChange={(event) => setDescription(event.target.value)} />
+                    
+            </div>
+
+            <div>
+                <label> Habit </label>
+                <textarea
+                    placeholder="List a habit to help you achieve your wish..."
+                    value={habit}
+                    onChange={(event) => setHabit(event.target.value)} />
                     
             </div>
 

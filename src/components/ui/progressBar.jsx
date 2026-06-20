@@ -25,7 +25,7 @@ return(
   <div>{label}</div>
   <div>{habits && progress(habits)}%</div>
 </div>
-<div className="w-100 h-2 bg-gray-300 rounded-full overflow-hidden">
+<div className=" h-2 bg-gray-300 rounded-full overflow-hidden">
 <div className="bg-powder-blush rounded-full h-full" style={{width:`${progress(habits)}%`}}></div>
 </div>
 </div>

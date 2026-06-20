@@ -1,5 +1,6 @@
 //import LoadBar from "../components/LoadBar"
-import WishlistComponent from "../components/WishList";
+import Wishlist from "../components/WishList";
+import TemplateList from "../components/TemplateList";
 import WishCard from "../components/WishCard";
 import { useWishContext } from "../context/Wish.context";
 import Button from "../components/ui/Button";
@@ -55,29 +56,15 @@ function WishListPage() {
       </div>
       
       <div className="mb-12 p-5">
-        <WishlistComponent search={search} />
+       
+       {wishes? <Wishlist wishList={search} /> : <TemplateList />}
       </div>
-        <hr className="border-slate-200  box-border" />
-        <div className="max-w-7xl mx-10 px-9 py-7 bg-slate-300 min-h-screen">
-          <h2>Wish Model would you like :</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {search && search.map(item => (
-              <WishCard
-                key={item.id}
-                title={item.title}
-                description={item.description}
-                image={item.image}
-                category={item.category}
-                Button={
-                  <Button onClick={() => wishes(item)}>➕ Add to my list</Button>
-                }
-              />
-            ))}
-          </div>
-        </div>
+        
       </div>
     </div>
   );
 }
 
 export default WishListPage;
+
+

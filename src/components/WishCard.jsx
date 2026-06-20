@@ -1,28 +1,30 @@
-import Card from "../components/ui/Card"
-//import Buttons from "./ui/Button";
-//import ProgressBar from "./ui/progressBar";
+import Card from "./ui/Card"
+//import { useState } from "react";
+import Button from "./ui/Button";
+import ProgressBar from "./ui/progressBar";
 
-function WishCard({ image, category, title, description, Button }) {
+function WishCard({ image,id, category, title, description, habits }) {
+  //const [ startDate, setStartDate] = useState("2026-06-13")
   return (
-    <Card>
-    <div className={`wish-card ${category}`}> 
-      <img src={image} alt={title} className="wish-card-img" />
-      
-      </div>
-      <div className="p-4"></div>
-      <div className="wish-card-content">
-        <span className="text-xs font-bold text-gray-400 uppercase">{category}</span>
-        <h3 className="text-xl font-bold mt-1">{title}</h3>
-        <p className="text-slate-600 text-sm font-serif mt-2">{description}</p>
-        {/* <ProgressBar></ProgressBar> */}
-        <div className="p-1 text-xs">
-        
+    <Card link={`/wishes/${id}`}>
+    <div className="h-[200px] overflow-hidden"> 
+      <img src={image} alt={title} className="wish-card-img "  />
       </div>
 
-        <div className="mt-4">
-          {Button}
-      </div>
-    </div>
+      <div className="p-4">
+        <div className="w-full">
+          <span className="text-xs font-bold text-gray-400 uppercase">{category}</span>
+          <h3 className="text-xl font-bold mt-1">{title}</h3>
+          <p className="text-slate-600 text-sm font-serif mt-2">{description}</p>
+        <ProgressBar label="Dream progress" habits={[]} />
+
+          
+
+         <div className="mt-4">
+           <Button>View</Button>
+         </div>
+        </div>
+       </div>
     </Card>
   );
 }
